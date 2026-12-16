@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">LevelPlay StrictMode check</string>
+    <string name="key_label">LevelPlay test app key</string>
+    <string name="initialize">Initialize LevelPlay</string>
+    <string name="invalid">Enter a valid Android app key</string>
+    <string name="idle">Waiting for initialization</string>
+    <string name="pending">Initializing…</string>
+    <string name="success">Initialized</string>
+    <string name="failure">Initialization failed (code %1$d)</string>
+</resources>

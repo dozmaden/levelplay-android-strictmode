@@ -1,0 +1,86 @@
+Android 14 (API 34), run A, successful initialization.
+Selected method names from StrictMode stacks in call-stack order.
+Ellipses indicate omitted frames. No arguments, timestamps or identifiers.
+
+IncorrectContextUseViolation (worker thread)
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.app.ContextImpl.getSystemService
+  at android.content.ContextWrapper.getSystemService
+  at com.ironsource.o5.b
+  at com.ironsource.o5.s
+  ...
+
+IncorrectContextUseViolation (main thread)
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  ...
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.za.<init>
+  ...
+
+IncorrectContextUseViolation (main thread)
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.app.ContextImpl.getSystemService
+  at android.content.ContextWrapper.getSystemService
+  ...
+  at com.iab.omid.library.unity3d.b.a
+  at com.iab.omid.library.unity3d.Omid.activate
+  at com.unity3d.ads.core.data.manager.AndroidOmidManager.activate
+  at com.unity3d.ads.core.data.repository.AndroidOpenMeasurementRepository$activateOM$2.invokeSuspend
+  ...
+
+IncorrectContextUseViolation (main thread)
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.app.ContextImpl.getSystemService
+  at android.content.ContextWrapper.getSystemService
+  at com.iab.omid.library.ironsrc.utils.c.a
+  at com.iab.omid.library.ironsrc.b.a
+  at com.iab.omid.library.ironsrc.Omid.activate
+  at com.ironsource.cd.a
+  ...
+
+DiskReadViolation (main thread)
+  at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk
+  at libcore.io.BlockGuardOs.statvfs
+  at libcore.io.ForwardingOs.statvfs
+  at android.system.Os.statvfs
+  at android.os.StatFs.doStat
+  at android.os.StatFs.<init>
+  at com.ironsource.o5.a
+  ...
+
+DiskReadViolation (main thread)
+  at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk
+  at libcore.io.BlockGuardOs.access
+  at libcore.io.ForwardingOs.access
+  ...
+  at java.io.UnixFileSystem.checkAccess
+  at java.io.File.exists
+  at com.ironsource.o5.b
+  at com.ironsource.o5.p
+  ...
+
+UntaggedSocketViolation (worker thread)
+  at android.os.StrictMode.onUntaggedSocket
+  at android.os.StrictMode.noteUntaggedSocket
+  at android.net.TrafficStats$SocketTagger.tag
+  ...
+  at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.getOutputStream
+  at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.getOutputStream
+  at com.ironsource.s7.a
+  at com.ironsource.if.a
+  ...
+
+UntaggedSocketViolation (worker thread)
+  at android.os.StrictMode.onUntaggedSocket
+  at android.os.StrictMode.noteUntaggedSocket
+  at android.net.TrafficStats$SocketTagger.tag
+  ...
+  at java.net.Socket.getImpl
+  at java.net.Socket.setSoTimeout
+  at okhttp3.internal.connection.RealConnection.connectSocket
+  at okhttp3.internal.connection.RealConnection.connect
+  ...
