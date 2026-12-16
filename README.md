@@ -1,8 +1,8 @@
 # Android StrictMode warnings during LevelPlay initialization
 
-Calling `LevelPlay.init` with the application context succeeds but triggers
-incorrect context use, main-thread disk reads and untagged sockets on Android 14.
-This single-activity Java app isolates the initialization step. It never loads
+LevelPlay initializes successfully with the application context on Android 14.
+StrictMode reports incorrect context use, main-thread disk reads and untagged
+sockets during the sequence. This single-activity Java demo never loads
 or shows an ad or launches the interactive test suite.
 
 ## Reproduce
@@ -10,7 +10,9 @@ or shows an ad or launches the interactive test suite.
 Use an online disposable Android device or emulator on API 31 or newer. The SDK
 performs network requests. Supply your own valid Android LevelPlay test app key
 and configure test inventory first. The key field is masked and cleared on
-submission. The demo does not save the key or log it. Treat SDK logs as private.
+valid submission. The demo code does not store or log it. The SDK receives the
+key and may transmit or persist it. Keep logs private and uninstall the demo
+or discard the emulator after testing.
 
 1. Use JDK 21 and Android SDK Platform 36. Set `ANDROID_HOME` or use Android Studio.
    Connect one emulator and run `./gradlew :app:installDebug`.
@@ -39,12 +41,21 @@ providers, opts out of the separate Ad Quality dependency and sets
 [Unity's Android guide](https://docs.unity.com/en-us/grow/levelplay/sdk/android/integration-test-suite).
 That flag alone does not enforce test inventory.
 
+The start marker precedes the consent settings, test flag and init call. This
+compares the whole button flow with idle. It does not separate keyboard input,
+SDK settings, the test flag, the call itself or asynchronous work. To check the
+input path separately, tap the button with a one-character value in a fresh
+process. Validation should stop the call before the start marker.
+
 ## Observed on Android 14
 
-API 34 ARM64 emulator, one installation, three pairs of fresh processes.
+16 December 2026, API 34 ARM64 emulator (default system image, revision 2).
+Three pairs of fresh processes on one installation. SDK state can persist
+across runs. Only pair A included the first successful initialization.
 LevelPlay 9.8.0, Unity Ads adapter 5.17.0, Unity Ads 4.22.0. Each initialization
-returned success. Counts are policy events in each process window, excluding
-repeated error text.
+returned success. We captured from launch through the idle observation or
+at least four seconds after the callback. Window lengths varied. These are
+logged events, which may undercount repeated violations.
 
 | Warning | Idle A / B / C | Initialize A / B / C |
 | --- | --- | --- |
@@ -52,6 +63,18 @@ repeated error text.
 | DiskReadViolation | 0 / 0 / 0 | 2 / 2 / 2 |
 | UntaggedSocketViolation | 0 / 0 / 0 | 5 / 4 / 4 |
 
+Count each policy header once in a single process log. This excludes repeated
+exception descriptions and stack lines. For example, pipe the Logcat command
+above through the following filter or use it on a private local capture.
+
+```sh
+grep 'StrictMode: StrictMode policy violation' |
+  grep -Eo 'IncorrectContextUseViolation|DiskReadViolation|UntaggedSocketViolation' |
+  sort | uniq -c
+```
+
+[Counts by stack frame](evidence/counts.tsv) group each event by the first
+ironSource, Unity, IAB or OkHttp 3 frame in the trace. All idle counts are zero.
 [Selected stack frames](evidence/frames.txt) show UI access from the SDK,
 `StatFs` and `File.exists` on the main thread, and untagged network connections.
 One socket stack per run only identified OkHttp, so attribution for those
@@ -64,6 +87,9 @@ using the documented application context and keeping StrictMode enabled.
 [Idle screen](evidence/idle.png) · [Successful initialization](evidence/initialized.png)
 
 ## Dependencies
+
+The adapter pulls in Unity Ads 4.22.0. Verify the resolved version with
+`./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.unity3d.ads:unity-ads`.
 
 Gradle resolves the Unity SDKs from Maven Central. They are subject to
 [Unity's terms](https://unity.com/legal/one-operate-services-terms-of-service).
