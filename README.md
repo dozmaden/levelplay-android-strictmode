@@ -1,98 +1,51 @@
-# Android StrictMode warnings during LevelPlay initialization
+# LevelPlay on Android · StrictMode warnings during initialization
 
-LevelPlay initializes successfully with the application context on Android 14.
-StrictMode reports incorrect context use, main-thread disk reads and untagged
-sockets during the sequence. This single-activity Java demo never loads
-or shows an ad or launches the interactive test suite.
+LevelPlay 9.8.0 returned `onInitSuccess` in all three runs on Android 14.
+Each run also logged **10 incorrect context uses and 2 main-thread disk reads**
+without requesting an ad. The three idle controls logged no violations.
+
+## Why we reported this
+
+The demo uses the application context shown in
+[Unity’s integration guide](https://docs.unity.com/en-us/grow/levelplay/sdk/android/integration-test-suite).
+The traces show SDK code accessing UI services and reading the filesystem on
+the main thread. We asked Unity whether these are known issues and how to
+avoid them while keeping StrictMode enabled and avoiding Activity retention.
+
+| Logged violation | Idle runs A / B / C | Initialization runs A / B / C |
+| --- | :---: | :---: |
+| `IncorrectContextUseViolation` | 0 / 0 / 0 | 10 / 10 / 10 |
+| `DiskReadViolation` | 0 / 0 / 0 | 2 / 2 / 2 |
+| `UntaggedSocketViolation` | 0 / 0 / 0 | 5 / 4 / 4 |
+
+[Selected stacks](evidence/frames.txt) · [All 49 events and normalized traces](evidence/strictmode.txt) · [Method and limits](evidence/README.md)
 
 ## Reproduce
 
-Use an online disposable Android device or emulator on API 31 or newer. The SDK
-performs network requests. Supply your own valid Android LevelPlay test app key
-and configure test inventory first. The key field is masked and cleared on
-valid submission. The demo code does not store or log it. The SDK receives the
-key and may transmit or persist it. Keep logs private and uninstall the demo
-or discard the emulator after testing.
-
-1. Use JDK 21 and Android SDK Platform 36. Set `ANDROID_HOME` or use Android Studio.
-   Connect one emulator and run `./gradlew :app:installDebug`.
-2. Start each observation with a new process. Run these commands and leave Logcat
-   running in the terminal.
-
-   ```sh
-   adb shell am force-stop dev.example.strictcheck
-   adb shell am start -W -n dev.example.strictcheck/.CheckActivity
-   adb logcat -v threadtime --pid="$(adb shell pidof -s dev.example.strictcheck | tr -d '\r')" InitProbe:I StrictMode:D '*:S'
-   ```
-
-3. For the idle control, leave the form untouched for at least 10 seconds.
-   Stop Logcat with Ctrl+C. Repeat step 2 for the test.
-4. Enter the key and tap **Initialize LevelPlay** once. Look for the start marker,
-   then **Initialized** and the StrictMode stacks. Observe at least four more
-   seconds. Restart the process for another attempt. A failed initialization
-   does not demonstrate this issue.
-
-[CheckActivity](app/src/main/java/dev/example/strictcheck/CheckActivity.java)
-enables logging for disk reads on the main thread, incorrect context use and
-untagged sockets after inflating the view. Startup before the policies are
-enabled is outside the observation. The app uses the SDK's default manifest
-providers, opts out of the separate Ad Quality dependency and sets
-`is_test_suite` before calling init as in
-[Unity's Android guide](https://docs.unity.com/en-us/grow/levelplay/sdk/android/integration-test-suite).
-That flag alone does not enforce test inventory.
-
-The start marker precedes the consent settings, test flag and init call. This
-compares the whole button flow with idle. It does not separate keyboard input,
-SDK settings, the test flag, the call itself or asynchronous work. To check the
-input path separately, tap the button with a one-character value in a fresh
-process. Validation should stop the call before the start marker.
-
-## Observed on Android 14
-
-16 December 2026, API 34 ARM64 emulator (default system image, revision 2).
-Three pairs of fresh processes on one installation. SDK state can persist
-across runs. Only pair A included the first successful initialization.
-LevelPlay 9.8.0, Unity Ads adapter 5.17.0, Unity Ads 4.22.0. Each initialization
-returned success. We captured from launch through the idle observation or
-at least four seconds after the callback. Window lengths varied. These are
-logged events, which may undercount repeated violations.
-
-| Warning | Idle A / B / C | Initialize A / B / C |
-| --- | --- | --- |
-| IncorrectContextUseViolation | 0 / 0 / 0 | 10 / 10 / 10 |
-| DiskReadViolation | 0 / 0 / 0 | 2 / 2 / 2 |
-| UntaggedSocketViolation | 0 / 0 / 0 | 5 / 4 / 4 |
-
-Count each policy header once in a single process log. This excludes repeated
-exception descriptions and stack lines. For example, pipe the Logcat command
-above through the following filter or use it on a private local capture.
+Use JDK 21, Android SDK Platform 36 and one online disposable emulator
+(API 31 or later). Configure test inventory and supply your own Android
+LevelPlay test key at runtime. The demo makes no ad load or show calls.
 
 ```sh
-grep 'StrictMode: StrictMode policy violation' |
-  grep -Eo 'IncorrectContextUseViolation|DiskReadViolation|UntaggedSocketViolation' |
-  sort | uniq -c
+./gradlew :app:installDebug
 ```
 
-[Counts by stack frame](evidence/counts.tsv) group each event by the first
-ironSource, Unity, IAB or OkHttp 3 frame in the trace. All idle counts are zero.
-[Selected stack frames](evidence/frames.txt) show UI access from the SDK,
-`StatFs` and `File.exists` on the main thread, and untagged network connections.
-One socket stack per run only identified OkHttp, so attribution for those
-three events is uncertain. No violation stack contained a demo call frame.
-No crash or ANR was observed. The counts can vary by device and network.
+Run the following block for **each** observation to start a fresh process.
 
-Expected behavior is successful initialization without these warnings while
-using the documented application context and keeping StrictMode enabled.
+```sh
+adb shell am force-stop dev.example.strictcheck
+adb shell am start -W -n dev.example.strictcheck/.CheckActivity
+pid=$(adb shell pidof -s dev.example.strictcheck | tr -d '\r')
+adb logcat -v threadtime --pid="$pid" InitProbe:I StrictMode:D '*:S'
+```
 
-[Idle screen](evidence/idle.png) · [Successful initialization](evidence/initialized.png)
+1. **Idle control.** Leave the [form](evidence/idle.png) untouched for 10 seconds. Stop Logcat with Ctrl+C.
+2. **Initialization.** Run the block again. Enter the test key and tap **Initialize LevelPlay** once. Wait for [Initialized](evidence/initialized.png), then capture at least four more seconds.
 
-## Dependencies
+The expected result is a successful callback without the warnings above.
+The comparison covers the entire [initialization flow](app/src/main/java/dev/example/strictcheck/CheckActivity.java),
+including SDK settings and asynchronous work. One socket event per run had
+no identifiable SDK caller. No crash or ANR was observed.
 
-The adapter pulls in Unity Ads 4.22.0. Verify the resolved version with
-`./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency com.unity3d.ads:unity-ads`.
-
-Gradle resolves the Unity SDKs from Maven Central. They are subject to
-[Unity's terms](https://unity.com/legal/one-operate-services-terms-of-service).
-The Gradle 9.4.1 wrapper is generated by Gradle and distributed under the
-[Apache License 2.0](gradle/wrapper/LICENSE.txt). No SDK binaries or app keys
-are included.
+Keep raw logs private. The SDK receives the key and may store it or send it
+over the network. Discard the emulator after testing.

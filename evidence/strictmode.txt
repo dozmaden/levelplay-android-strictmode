@@ -1,0 +1,796 @@
+Android StrictMode | API 34 | LevelPlay 9.8.0
+Normalized Logcat excerpts from three successful initialization runs.
+Each event below maps to one policy header. Identical frame sequences
+are printed once. The order of method names within each group is preserved.
+Exception text, timestamps, source locations and device data are omitted.
+Repeated lines can include the separate Android error echo or cause.
+
+Event   Thread  Violation                       Stack
+A01     worker  IncorrectContextUseViolation    S01
+A02     worker  UntaggedSocketViolation         S02
+A03     main    IncorrectContextUseViolation    S03
+A04     main    IncorrectContextUseViolation    S04
+A05     worker  IncorrectContextUseViolation    S05
+A06     main    IncorrectContextUseViolation    S06
+A07     worker  UntaggedSocketViolation         S07
+A08     main    IncorrectContextUseViolation    S08
+A09     main    IncorrectContextUseViolation    S08
+A10     main    IncorrectContextUseViolation    S08
+A11     main    DiskReadViolation               S09
+A12     main    DiskReadViolation               S10
+A13     worker  UntaggedSocketViolation         S11
+A14     worker  UntaggedSocketViolation         S12
+A15     main    IncorrectContextUseViolation    S13
+A16     main    IncorrectContextUseViolation    S14
+A17     worker  UntaggedSocketViolation         S11
+B01     worker  IncorrectContextUseViolation    S01
+B02     worker  UntaggedSocketViolation         S02
+B03     worker  IncorrectContextUseViolation    S05
+B04     main    IncorrectContextUseViolation    S15
+B05     main    IncorrectContextUseViolation    S04
+B06     worker  UntaggedSocketViolation         S07
+B07     main    IncorrectContextUseViolation    S16
+B08     main    IncorrectContextUseViolation    S08
+B09     main    IncorrectContextUseViolation    S08
+B10     main    IncorrectContextUseViolation    S08
+B11     main    DiskReadViolation               S09
+B12     main    DiskReadViolation               S10
+B13     worker  UntaggedSocketViolation         S11
+B14     worker  UntaggedSocketViolation         S12
+B15     main    IncorrectContextUseViolation    S13
+B16     main    IncorrectContextUseViolation    S14
+C01     worker  IncorrectContextUseViolation    S01
+C02     worker  UntaggedSocketViolation         S02
+C03     worker  IncorrectContextUseViolation    S05
+C04     main    IncorrectContextUseViolation    S15
+C05     worker  UntaggedSocketViolation         S07
+C06     main    IncorrectContextUseViolation    S04
+C07     main    IncorrectContextUseViolation    S16
+C08     worker  UntaggedSocketViolation         S12
+C09     main    IncorrectContextUseViolation    S08
+C10     main    IncorrectContextUseViolation    S08
+C11     main    IncorrectContextUseViolation    S08
+C12     worker  UntaggedSocketViolation         S11
+C13     main    DiskReadViolation               S09
+C14     main    DiskReadViolation               S10
+C15     main    IncorrectContextUseViolation    S13
+C16     main    IncorrectContextUseViolation    S14
+
+[S01]
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.app.ContextImpl.getSystemService
+  at android.content.ContextWrapper.getSystemService
+  at com.ironsource.o5.b
+  at com.ironsource.o5.s
+  at com.ironsource.d7.d
+  at com.ironsource.d7.c
+  at com.ironsource.g7.a
+  at com.ironsource.na.a
+  at com.ironsource.mediationsdk.p.a
+  at com.ironsource.Xe.a
+  at com.ironsource.Xe.b
+  at com.ironsource.Xe.$r8$lambda$lP74bRsRSthVw9ud59S39LAJMHM
+  at com.ironsource.Xe$$ExternalSyntheticLambda4.run
+  at com.ironsource.environment.thread.b$b.a
+  at com.ironsource.environment.thread.b$b.invoke
+  at com.ironsource.environment.thread.a$a$a.a
+  at com.ironsource.environment.thread.a.run
+  at com.ironsource.environment.thread.b.a
+  at com.ironsource.af.c
+  at com.ironsource.Xe.a
+  at com.ironsource.Ib.c
+  at com.ironsource.Ib.b
+  at com.ironsource.Ib.$r8$lambda$dakS5rvDP05TBA9rEcDiLNtYsyk
+  at com.ironsource.Ib$$ExternalSyntheticLambda6.run
+  at com.ironsource.environment.thread.b$b.a
+  at com.ironsource.environment.thread.b$b.invoke
+  at com.ironsource.environment.thread.a$a$a.a
+  at com.ironsource.environment.thread.a.run
+  at java.util.concurrent.Executors$RunnableAdapter.call
+  at java.util.concurrent.FutureTask.run
+  at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run
+  at java.util.concurrent.ThreadPoolExecutor.runWorker
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run
+  at java.lang.Thread.run
+  at android.app.ContextImpl.getSystemService
+
+[S02]
+  at android.os.StrictMode.onUntaggedSocket
+  at android.os.StrictMode.noteUntaggedSocket
+  at android.net.TrafficStats$SocketTagger.tag
+  at libcore.io.BlockGuardOs.tagSocket
+  at libcore.io.BlockGuardOs.socket
+  at libcore.io.ForwardingOs.socket
+  at libcore.io.IoBridge.socket
+  at java.net.PlainSocketImpl.socketCreate
+  at java.net.AbstractPlainSocketImpl.create
+  at java.net.Socket.createImpl
+  at java.net.Socket.getImpl
+  at java.net.Socket.setSoTimeout
+  at com.android.okhttp.internal.io.RealConnection.connectSocket
+  at com.android.okhttp.internal.io.RealConnection.connect
+  at com.android.okhttp.internal.http.StreamAllocation.findConnection
+  at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection
+  at com.android.okhttp.internal.http.StreamAllocation.newStream
+  at com.android.okhttp.internal.http.HttpEngine.connect
+  at com.android.okhttp.internal.http.HttpEngine.sendRequest
+  at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute
+  at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect
+  at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getOutputStream
+  at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.getOutputStream
+  at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.getOutputStream
+  at com.ironsource.s7.a
+  at com.ironsource.if.a
+  at com.ironsource.if.b
+  at com.ironsource.if.a
+  at com.ironsource.We.a
+  at com.ironsource.We.$r8$lambda$6iQngBJzklzsBaxWZDGA4Jcghtw
+  at com.ironsource.We$$ExternalSyntheticLambda5.run
+  at com.ironsource.A9.e
+  at com.ironsource.We.a
+  at com.ironsource.We.a
+  at com.ironsource.We$$ExternalSyntheticLambda0.run
+  at com.ironsource.environment.thread.b$b.a
+  at com.ironsource.environment.thread.b$b.invoke
+  at com.ironsource.environment.thread.a$a$a.a
+  at com.ironsource.environment.thread.a.run
+  at com.ironsource.environment.thread.b.a
+  at com.ironsource.af.c
+  at com.ironsource.We.a
+  at com.ironsource.Xe.a
+  at com.ironsource.Xe.b
+  at com.ironsource.Xe.$r8$lambda$lP74bRsRSthVw9ud59S39LAJMHM
+  at com.ironsource.Xe$$ExternalSyntheticLambda4.run
+  at com.ironsource.environment.thread.b$b.a
+  at com.ironsource.environment.thread.b$b.invoke
+  at com.ironsource.environment.thread.a$a$a.a
+  at com.ironsource.environment.thread.a.run
+  at com.ironsource.environment.thread.b.a
+  at com.ironsource.af.c
+  at com.ironsource.Xe.a
+  at com.ironsource.Ib.c
+  at com.ironsource.Ib.b
+  at com.ironsource.Ib.$r8$lambda$dakS5rvDP05TBA9rEcDiLNtYsyk
+  at com.ironsource.Ib$$ExternalSyntheticLambda6.run
+  at com.ironsource.environment.thread.b$b.a
+  at com.ironsource.environment.thread.b$b.invoke
+  at com.ironsource.environment.thread.a$a$a.a
+  at com.ironsource.environment.thread.a.run
+  at java.util.concurrent.Executors$RunnableAdapter.call
+  at java.util.concurrent.FutureTask.run
+  at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run
+  at java.util.concurrent.ThreadPoolExecutor.runWorker
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run
+  at java.lang.Thread.run
+
+[S03]
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.<init>
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.AbsoluteLayout.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+  at android.os.StrictMode.assertConfigurationContext
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.<init>
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.AbsoluteLayout.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+
+[S04]
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.initScrollCache
+  at android.view.View.initializeScrollbarsInternal
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.AbsoluteLayout.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+  at android.os.StrictMode.assertConfigurationContext
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.initScrollCache
+  at android.view.View.initializeScrollbarsInternal
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.AbsoluteLayout.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+
+[S05]
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.<init>
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.FrameLayout.<init>
+  at com.ironsource.mediationsdk.o.<init>
+  at com.ironsource.d3.a
+  at com.ironsource.Yd.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib$a.a
+  at com.ironsource.Ib$a.$r8$lambda$sL3PYftutjNABZVckrraYtFghUU
+  at com.ironsource.Ib$a$$ExternalSyntheticLambda1.run
+  at com.ironsource.environment.thread.b$b.a
+  at com.ironsource.environment.thread.b$b.invoke
+  at com.ironsource.environment.thread.a$a$a.a
+  at com.ironsource.environment.thread.a.run
+  at java.util.concurrent.Executors$RunnableAdapter.call
+  at java.util.concurrent.FutureTask.run
+  at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run
+  at java.util.concurrent.ThreadPoolExecutor.runWorker
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run
+  at java.lang.Thread.run
+  at android.os.StrictMode.assertConfigurationContext
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.<init>
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.FrameLayout.<init>
+  at com.ironsource.mediationsdk.o.<init>
+  at com.ironsource.d3.a
+  at com.ironsource.Yd.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib$a.a
+  at com.ironsource.Ib$a.$r8$lambda$sL3PYftutjNABZVckrraYtFghUU
+  at com.ironsource.Ib$a$$ExternalSyntheticLambda1.run
+  at com.ironsource.environment.thread.b$b.a
+  at com.ironsource.environment.thread.b$b.invoke
+  at com.ironsource.environment.thread.a$a$a.a
+  at com.ironsource.environment.thread.a.run
+  at java.util.concurrent.Executors$RunnableAdapter.call
+  at java.util.concurrent.FutureTask.run
+  at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run
+  at java.util.concurrent.ThreadPoolExecutor.runWorker
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run
+  at java.lang.Thread.run
+
+[S06]
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.initializeScrollbarsInternal
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.AbsoluteLayout.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+  at android.os.StrictMode.assertConfigurationContext
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.initializeScrollbarsInternal
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.AbsoluteLayout.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.<init>
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.FrameLayout.<init>
+  at com.ironsource.mediationsdk.o.<init>
+  at com.ironsource.d3.a
+  at com.ironsource.Yd.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib$a.a
+  at com.ironsource.Ib$a.$r8$lambda$sL3PYftutjNABZVckrraYtFghUU
+  at com.ironsource.Ib$a$$ExternalSyntheticLambda1.run
+  at com.ironsource.environment.thread.b$b.a
+  at com.ironsource.environment.thread.b$b.invoke
+  at com.ironsource.environment.thread.a$a$a.a
+  at com.ironsource.environment.thread.a.run
+  at java.util.concurrent.Executors$RunnableAdapter.call
+  at java.util.concurrent.FutureTask.run
+  at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run
+  at java.util.concurrent.ThreadPoolExecutor.runWorker
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run
+  at java.lang.Thread.run
+
+[S07]
+  at android.os.StrictMode.onUntaggedSocket
+  at android.os.StrictMode.noteUntaggedSocket
+  at android.net.TrafficStats$SocketTagger.tag
+  at libcore.io.BlockGuardOs.tagSocket
+  at libcore.io.BlockGuardOs.socket
+  at libcore.io.ForwardingOs.socket
+  at libcore.io.IoBridge.socket
+  at java.net.PlainSocketImpl.socketCreate
+  at java.net.AbstractPlainSocketImpl.create
+  at java.net.Socket.createImpl
+  at java.net.Socket.getImpl
+  at java.net.Socket.setSoTimeout
+  at com.android.okhttp.internal.io.RealConnection.connectSocket
+  at com.android.okhttp.internal.io.RealConnection.connect
+  at com.android.okhttp.internal.http.StreamAllocation.findConnection
+  at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection
+  at com.android.okhttp.internal.http.StreamAllocation.newStream
+  at com.android.okhttp.internal.http.HttpEngine.connect
+  at com.android.okhttp.internal.http.HttpEngine.sendRequest
+  at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute
+  at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect
+  at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getOutputStream
+  at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.getOutputStream
+  at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.getOutputStream
+  at com.ironsource.s8.a
+  at com.ironsource.s8.a
+  at com.ironsource.s8.b
+  at com.ironsource.s8.b
+  at com.ironsource.Y5.run
+  at com.ironsource.ag$b.invokeSuspend
+  at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith
+  at kotlinx.coroutines.DispatchedTask.run
+  at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run
+  at kotlinx.coroutines.scheduling.TaskImpl.run
+  at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely
+  at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask
+  at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker
+  at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run
+
+[S08]
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.<init>
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.FrameLayout.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+  at android.os.StrictMode.assertConfigurationContext
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.<init>
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.FrameLayout.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+
+[S09]
+  at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk
+  at libcore.io.BlockGuardOs.statvfs
+  at libcore.io.ForwardingOs.statvfs
+  at android.system.Os.statvfs
+  at android.os.StatFs.doStat
+  at android.os.StatFs.<init>
+  at com.ironsource.o5.a
+  at com.ironsource.o5.h
+  at com.ironsource.d7.f
+  at com.ironsource.d7.b
+  at com.ironsource.e7.a
+  at com.ironsource.e7.a
+  at com.ironsource.x9.a
+  at com.ironsource.mediationsdk.adquality.a.c
+  at com.ironsource.mb.l
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib.$r8$lambda$zSwQAcm3XvA6EP8LuplkOLwdB6I
+  at com.ironsource.Ib$$ExternalSyntheticLambda2.run
+  at com.ironsource.environment.thread.a$a$b.a
+  at com.ironsource.environment.thread.a$a$b.invoke
+  at com.ironsource.environment.thread.a$a$a.a
+  at com.ironsource.environment.thread.a.run
+  at com.ironsource.Vf$b.a
+  at com.ironsource.Vf$b.invoke
+  at com.ironsource.xg.a
+  at com.ironsource.xg.$r8$lambda$HqBOgKH6pR2B21JXRYI7rvpGDFM
+  at com.ironsource.xg$$ExternalSyntheticLambda0.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+
+[S10]
+  at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk
+  at libcore.io.BlockGuardOs.access
+  at libcore.io.ForwardingOs.access
+  at android.app.ActivityThread$AndroidOs.access
+  at java.io.UnixFileSystem.checkAccess
+  at java.io.File.exists
+  at com.ironsource.o5.b
+  at com.ironsource.o5.p
+  at com.ironsource.d7.f
+  at com.ironsource.d7.b
+  at com.ironsource.e7.a
+  at com.ironsource.e7.a
+  at com.ironsource.x9.a
+  at com.ironsource.mediationsdk.adquality.a.c
+  at com.ironsource.mb.l
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib.$r8$lambda$zSwQAcm3XvA6EP8LuplkOLwdB6I
+  at com.ironsource.Ib$$ExternalSyntheticLambda2.run
+  at com.ironsource.environment.thread.a$a$b.a
+  at com.ironsource.environment.thread.a$a$b.invoke
+  at com.ironsource.environment.thread.a$a$a.a
+  at com.ironsource.environment.thread.a.run
+  at com.ironsource.Vf$b.a
+  at com.ironsource.Vf$b.invoke
+  at com.ironsource.xg.a
+  at com.ironsource.xg.$r8$lambda$HqBOgKH6pR2B21JXRYI7rvpGDFM
+  at com.ironsource.xg$$ExternalSyntheticLambda0.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+
+[S11]
+  at android.os.StrictMode.onUntaggedSocket
+  at android.os.StrictMode.noteUntaggedSocket
+  at android.net.TrafficStats$SocketTagger.tag
+  at libcore.io.BlockGuardOs.tagSocket
+  at libcore.io.BlockGuardOs.socket
+  at libcore.io.ForwardingOs.socket
+  at libcore.io.IoBridge.socket
+  at java.net.PlainSocketImpl.socketCreate
+  at java.net.AbstractPlainSocketImpl.create
+  at java.net.Socket.createImpl
+  at java.net.Socket.getImpl
+  at java.net.Socket.setSoTimeout
+  at com.android.okhttp.internal.io.RealConnection.connectSocket
+  at com.android.okhttp.internal.io.RealConnection.connect
+  at com.android.okhttp.internal.http.StreamAllocation.findConnection
+  at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection
+  at com.android.okhttp.internal.http.StreamAllocation.newStream
+  at com.android.okhttp.internal.http.HttpEngine.connect
+  at com.android.okhttp.internal.http.HttpEngine.sendRequest
+  at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute
+  at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect
+  at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect
+  at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect
+  at com.ironsource.o6.a
+  at com.ironsource.o6.a
+  at com.ironsource.Qf.run
+  at java.lang.Thread.run
+
+[S12]
+  at android.os.StrictMode.onUntaggedSocket
+  at android.os.StrictMode.noteUntaggedSocket
+  at android.net.TrafficStats$SocketTagger.tag
+  at libcore.io.BlockGuardOs.tagSocket
+  at libcore.io.BlockGuardOs.socket
+  at libcore.io.ForwardingOs.socket
+  at libcore.io.IoBridge.socket
+  at java.net.PlainSocketImpl.socketCreate
+  at java.net.AbstractPlainSocketImpl.create
+  at java.net.Socket.createImpl
+  at java.net.Socket.getImpl
+  at java.net.Socket.setSoTimeout
+  at okhttp3.internal.connection.RealConnection.connectSocket
+  at okhttp3.internal.connection.RealConnection.connect
+  at okhttp3.internal.connection.StreamAllocation.findConnection
+  at okhttp3.internal.connection.StreamAllocation.findHealthyConnection
+  at okhttp3.internal.connection.StreamAllocation.newStream
+  at okhttp3.internal.connection.ConnectInterceptor.intercept
+  at okhttp3.internal.http.RealInterceptorChain.proceed
+  at okhttp3.internal.http.RealInterceptorChain.proceed
+  at okhttp3.internal.cache.CacheInterceptor.intercept
+  at okhttp3.internal.http.RealInterceptorChain.proceed
+  at okhttp3.internal.http.RealInterceptorChain.proceed
+  at okhttp3.internal.http.BridgeInterceptor.intercept
+  at okhttp3.internal.http.RealInterceptorChain.proceed
+  at okhttp3.internal.http.RetryAndFollowUpInterceptor.intercept
+  at okhttp3.internal.http.RealInterceptorChain.proceed
+  at okhttp3.internal.http.RealInterceptorChain.proceed
+  at okhttp3.RealCall.getResponseWithInterceptorChain
+  at okhttp3.RealCall$AsyncCall.execute
+  at okhttp3.internal.NamedRunnable.run
+  at java.util.concurrent.ThreadPoolExecutor.runWorker
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run
+  at java.lang.Thread.run
+
+[S13]
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.app.ContextImpl.getSystemService
+  at android.content.ContextWrapper.getSystemService
+  at com.iab.omid.library.unity3d.utils.c.a
+  at com.iab.omid.library.unity3d.b.a
+  at com.iab.omid.library.unity3d.Omid.activate
+  at com.unity3d.ads.core.data.manager.AndroidOmidManager.activate
+  at com.unity3d.ads.core.data.repository.AndroidOpenMeasurementRepository$activateOM$2.invokeSuspend
+  at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith
+  at kotlinx.coroutines.DispatchedTask.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+  at android.app.ContextImpl.getSystemService
+
+[S14]
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.app.ContextImpl.getSystemService
+  at android.content.ContextWrapper.getSystemService
+  at com.iab.omid.library.ironsrc.utils.c.a
+  at com.iab.omid.library.ironsrc.b.a
+  at com.iab.omid.library.ironsrc.Omid.activate
+  at com.ironsource.cd.a
+  at com.ironsource.sdk.controller.o.a
+  at com.ironsource.sdk.controller.v$s$n.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+  at android.app.ContextImpl.getSystemService
+
+[S15]
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.<init>
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.AbsoluteLayout.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+  at android.os.StrictMode.assertConfigurationContext
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.<init>
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.AbsoluteLayout.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.<init>
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.FrameLayout.<init>
+  at com.ironsource.mediationsdk.o.<init>
+  at com.ironsource.d3.a
+  at com.ironsource.Yd.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib.a
+  at com.ironsource.Ib$a.a
+  at com.ironsource.Ib$a.$r8$lambda$sL3PYftutjNABZVckrraYtFghUU
+  at com.ironsource.Ib$a$$ExternalSyntheticLambda1.run
+  at com.ironsource.environment.thread.b$b.a
+  at com.ironsource.environment.thread.b$b.invoke
+  at com.ironsource.environment.thread.a$a$a.a
+  at com.ironsource.environment.thread.a.run
+  at java.util.concurrent.Executors$RunnableAdapter.call
+  at java.util.concurrent.FutureTask.run
+  at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run
+  at java.util.concurrent.ThreadPoolExecutor.runWorker
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run
+  at java.lang.Thread.run
+
+[S16]
+  at android.os.StrictMode.onIncorrectContextUsed
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.initializeScrollbarsInternal
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.AbsoluteLayout.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
+  at android.os.StrictMode.assertConfigurationContext
+  at android.os.StrictMode.assertConfigurationContext
+  at android.view.ViewConfiguration.get
+  at android.view.View.initializeScrollbarsInternal
+  at android.view.View.<init>
+  at android.view.ViewGroup.<init>
+  at android.widget.AbsoluteLayout.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at android.webkit.WebView.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.za.<init>
+  at com.ironsource.sdk.controller.v.a
+  at com.ironsource.sdk.controller.v$$ExternalSyntheticLambda5.run
+  at android.os.Handler.handleCallback
+  at android.os.Handler.dispatchMessage
+  at android.os.Looper.loopOnce
+  at android.os.Looper.loop
+  at android.app.ActivityThread.main
+  at java.lang.reflect.Method.invoke
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+  at com.android.internal.os.ZygoteInit.main
