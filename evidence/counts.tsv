@@ -1,0 +1,13 @@
+Violation	First matching frame	A	B	C
+DiskReadViolation	com.ironsource.o5.a	1	1	1
+DiskReadViolation	com.ironsource.o5.b	1	1	1
+IncorrectContextUseViolation	com.iab.omid.library.ironsrc.utils.c.a	1	1	1
+IncorrectContextUseViolation	com.iab.omid.library.unity3d.utils.c.a	1	1	1
+IncorrectContextUseViolation	com.ironsource.mediationsdk.o.<init>	1	1	1
+IncorrectContextUseViolation	com.ironsource.o5.b	1	1	1
+IncorrectContextUseViolation	com.ironsource.sdk.controller.v.a	3	3	3
+IncorrectContextUseViolation	com.ironsource.za.<init>	3	3	3
+UntaggedSocketViolation	com.ironsource.o6.a	2	1	1
+UntaggedSocketViolation	com.ironsource.s7.a	1	1	1
+UntaggedSocketViolation	com.ironsource.s8.a	1	1	1
+UntaggedSocketViolation	okhttp3.internal.connection.RealConnection.connectSocket	1	1	1
